@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRD Challenger - Auditoría de Iniciativas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: #1e293b;
+        }
+
+        .meli-yellow { background-color: #FFF159; }
+        .meli-blue { color: #3483FA; }
+        .meli-blue-bg { background-color: #3483FA; }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-active {
+            border-bottom: 4px solid #3483FA;
+            color: #3483FA;
+            font-weight: 700;
+            background-color: rgba(52, 131, 250, 0.05);
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-m { background-color: #fef3c7; color: #92400e; }
+        .badge-l { background-color: #fee2e2; color: #991b1b; }
+
+        .section-animate {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+
+    <!-- Header Estilo MeLi -->
+    <header class="meli-yellow shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-black p-2 rounded-xl text-white shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight leading-none text-gray-900">PRD CHALLENGER</h1>
+                    <p class="text-[10px] font-bold text-gray-700 uppercase tracking-widest mt-0.5">Audit Mode: Mercado Libre PO</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden md:flex items-center gap-2 text-xs font-bold bg-white/50 px-3 py-1.5 rounded-full border border-yellow-400/50">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    ANÁLISIS COMPLETADO
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b sticky top-[64px] z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto flex overflow-x-auto no-scrollbar">
+            <button onclick="showSection('auto-bugs')" id="tab-auto-bugs" class="flex-1 min-w-[180px] py-5 px-6 text-center transition-all tab-active">
+                <span class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Iniciativa A</span>
+                Auto Bugs v2
+            </button>
+            <button onclick="showSection('agente-bugs')" id="tab-agente-bugs" class="flex-1 min-w-[180px] py-5 px-6 text-center transition-all text-gray-500 hover:bg-gray-50">
+                <span class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Iniciativa B</span>
+                Agente de Bugs
+            </button>
+            <button onclick="showSection('resumen')" id="tab-resumen" class="flex-1 min-w-[180px] py-5 px-6 text-center transition-all text-red-500 hover:bg-red-50">
+                <span class="block text-[10px] font-black text-red-400 uppercase tracking-widest mb-1">Foco Crítico</span>
+                🚩 Puntos Urgentes
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 md:px-6">
+
+        <!-- CONTENIDO: AUTO BUGS V2 -->
+        <div id="content-auto-bugs" class="section-animate space-y-10">
+            <!-- Encabezado de Sección -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl font-black text-slate-900 tracking-tight leading-none">Creación Automática de Bugs v2</h2>
+                    <p class="text-lg text-slate-500 mt-2 font-medium">Cerrando la brecha del 75% de errores sin visibilidad en el ecosistema.</p>
+                </div>
+                <div class="flex flex-col items-end">
+                    <span class="badge badge-m">Estimación: Talla M</span>
+                    <p class="text-[11px] font-bold text-slate-400 mt-2 uppercase tracking-tighter italic">2 a 3 Sprints (4-6 semanas)</p>
+                </div>
+            </div>
+
+            <!-- Grilla Principal de Análisis -->
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Columna Izquierda: El Core del Problema -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="card p-8 border-l-8 border-blue-500">
+                        <h3 class="text-xs font-black text-blue-500 uppercase tracking-[0.3em] mb-6">1. El Por Qué (Estructura PRD)</h3>
+                        <div class="space-y-8">
+                            <div class="relative pl-6">
+                                <div class="absolute left-0 top-0 bottom-0 w-1 bg-blue-100 rounded-full"></div>
+                                <p class="text-xs font-black text-slate-400 uppercase mb-1">El Usuario Dice:</p>
+                                <p class="text-xl font-bold leading-snug">"Yo como usuario, quiero que los errores que me impiden operar se resuelvan rápido, para no tener que reintentar infinitamente o abandonar mi compra/pago."</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <p class="text-xs font-black text-slate-400 uppercase mb-2 italic">Impacto Negocio (MeLi)</p>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Ceguera técnica en el 75% de las fallas. Saturación de IT con ruido (50% de falsos positivos en bugs actuales).</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-black text-slate-400 uppercase mb-2 italic">Segmento Target</p>
+                                    <p class="text-sm font-bold text-slate-700">Equipos de IT/SRE (Eficiencia operativa) y Usuarios en flujos críticos sin botón de reintento.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-8 bg-slate-900 text-white shadow-2xl relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h3 class="text-xs font-black text-blue-400 uppercase tracking-[0.3em] mb-6">2. UX Triggering Questions 🧠</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <p class="p-4 bg-white/5 rounded-xl border border-white/10 text-sm italic">¿Qué siente un usuario en un flujo "sin reintento"? ¿El sentimiento de abandono es mayor que en flujos estándar?</p>
+                                <p class="p-4 bg-white/5 rounded-xl border border-white/10 text-sm italic">¿Cómo podemos informar al usuario que su error ya generó un bug automático para bajar su ansiedad?</p>
+                                <p class="p-4 bg-white/5 rounded-xl border border-white/10 text-sm italic">¿Hay errores de bajo volumen pero alto impacto emocional (ej. pagos) que estamos ignorando?</p>
+                                <p class="p-4 bg-white/5 rounded-xl border border-white/10 text-sm italic">¿Qué dato del clic anterior del usuario es la "pieza de oro" que IT necesita para no pedir ayuda?</p>
+                            </div>
+                        </div>
+                        <div class="absolute -right-16 -bottom-16 opacity-5">
+                            <svg width="300" height="300" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Vacíos y Acción -->
+                <div class="space-y-6">
+                    <div class="card p-6 border-l-4 border-red-500 bg-red-50/30">
+                        <h3 class="text-xs font-black text-red-600 uppercase tracking-widest mb-4">Vacíos Críticos</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-white rounded-xl shadow-sm border border-red-100">
+                                <p class="text-[10px] font-black text-red-500 uppercase mb-1">La trampa del 95%</p>
+                                <p class="text-sm font-semibold">El Recovery Rate asume éxito, pero ¿cuántos intentos le tomó al usuario? No estamos midiendo el dolor.</p>
+                            </div>
+                            <div class="p-4 bg-white rounded-xl shadow-sm border border-red-100">
+                                <p class="text-[10px] font-black text-red-500 uppercase mb-1">Silencio en CX</p>
+                                <p class="text-sm font-semibold">Falta el dato de cuánto volumen de llamadas al Call Center se genera por falta de bugs automáticos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 border-2 border-slate-100">
+                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">UX Roadmap 🛠️</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-sm font-bold">
+                                <span class="bg-green-100 text-green-600 p-1 rounded-full text-[10px]">✔</span>
+                                Mapear frustración en flujos sin reintento.
+                            </li>
+                            <li class="flex items-start gap-3 text-sm font-bold">
+                                <span class="bg-green-100 text-green-600 p-1 rounded-full text-[10px]">✔</span>
+                                Auditar el copy de las Failure Screens.
+                            </li>
+                            <li class="flex items-start gap-3 text-sm font-bold">
+                                <span class="bg-green-100 text-green-600 p-1 rounded-full text-[10px]">✔</span>
+                                Definir datos contextuales para Jira.
+                            </li>
+                        </ul>
+                        <div class="mt-6 pt-6 border-t border-dashed">
+                            <p class="text-[10px] font-black text-slate-400 uppercase mb-2 italic underline text-center">Caminos Alternativos</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[9px] bg-slate-100 px-2 py-1 rounded">Filtro Feedback</span>
+                                <span class="text-[9px] bg-slate-100 px-2 py-1 rounded">Prioridad GMV</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENIDO: AGENTE DE BUGS -->
+        <div id="content-agente-bugs" class="hidden section-animate space-y-10">
+            <!-- Encabezado de Sección -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl font-black text-slate-900 tracking-tight leading-none">Evolucionar Agente de Bugs</h2>
+                    <p class="text-lg text-slate-500 mt-2 font-medium">Del "Si/No" a una IA que entiende el lenguaje real del usuario.</p>
+                </div>
+                <div class="flex flex-col items-end">
+                    <span class="badge badge-l">Estimación: Talla L</span>
+                    <p class="text-[11px] font-bold text-slate-400 mt-2 uppercase tracking-tighter italic">4+ Sprints (8-10 semanas)</p>
+                </div>
+            </div>
+
+            <!-- Grilla Principal -->
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="card p-8 border-l-8 border-yellow-500">
+                        <h3 class="text-xs font-black text-yellow-600 uppercase tracking-[0.3em] mb-6">1. Análisis de Producto (Persona)</h3>
+                        <div class="space-y-8">
+                            <div class="relative pl-6">
+                                <div class="absolute left-0 top-0 bottom-0 w-1 bg-yellow-100 rounded-full"></div>
+                                <p class="text-xs font-black text-slate-400 uppercase mb-1">El Usuario Dice:</p>
+                                <p class="text-xl font-bold leading-snug">"Quiero que el bot me entienda sin tener que ser un experto de sistemas, para que me arreglen el problema ya mismo."</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <p class="text-xs font-black text-slate-400 uppercase mb-2 italic">Negocio (Mercado Libre)</p>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Saturación en CX: 245k casos manuales/trimestre. Necesitamos escalar la deflexión mediante IA.</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-black text-slate-400 uppercase mb-2 italic">Target Específico</p>
+                                    <p class="text-sm font-bold text-slate-700">Usuarios finales bloqueados y Analistas de Soporte que hoy cargan bugs a mano.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-8 bg-indigo-50 border border-indigo-100 shadow-sm relative">
+                        <h3 class="text-xs font-black text-indigo-600 uppercase tracking-[0.3em] mb-6">2. UX Triggering Questions 🧠</h3>
+                        <div class="space-y-4">
+                            <p class="text-lg font-semibold text-indigo-900 leading-tight">¿Cómo describe un error alguien que no sabe qué es el "Catálogo" o un "Servicio"?</p>
+                            <p class="text-sm text-indigo-700 italic border-l-2 border-indigo-200 pl-4">Si el bot dice "Ya lo sabemos", ¿cómo evitamos que el usuario sienta que lo estamos ignorando?</p>
+                            <p class="text-sm text-indigo-700 italic border-l-2 border-indigo-200 pl-4">¿Podemos usar la cámara del celular para que el usuario "muestre" el error en lugar de escribirlo?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="card p-6 border-l-4 border-red-500 bg-red-50/30">
+                        <h3 class="text-xs font-black text-red-600 uppercase tracking-widest mb-4 text-center">Vacíos Críticos</h3>
+                        <div class="space-y-4 font-bold text-red-900">
+                            <div class="p-4 bg-white rounded-xl shadow-sm border border-red-100">
+                                <p class="text-[10px] font-black text-red-400 mb-1 uppercase tracking-tighter italic">GIGO: Garbage In, Garbage Out</p>
+                                <p class="text-xs">El 20% de los bugs en Jira están vacíos. La IA va a alucinar si la fuente de datos es mala.</p>
+                            </div>
+                            <div class="p-4 bg-white rounded-xl shadow-sm border border-red-100">
+                                <p class="text-[10px] font-black text-red-400 mb-1 uppercase tracking-tighter italic">Babylon Syndrome</p>
+                                <p class="text-xs">Diferencia masiva de lenguaje entre Argentina/Brasil y entre Usuario/IT.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 bg-slate-50">
+                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Misión UX</h3>
+                        <div class="space-y-3 text-xs font-bold text-slate-600">
+                            <p>🔘 Diseñar inputs guiados (no texto libre).</p>
+                            <p>🔘 Crear el Glosario Semántico Humano-IT.</p>
+                            <p>🔘 Definir el protocolo de paso a humano.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caminos Alternativos Agente -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-black uppercase tracking-tighter">Caminos a considerar</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-5 border rounded-2xl bg-white hover:border-yellow-400 transition-colors">
+                        <p class="text-xs font-black uppercase text-slate-400 mb-2">Visión Artificial</p>
+                        <p class="text-sm font-medium">Usar IA para leer screenshots y detectar el error visualmente.</p>
+                    </div>
+                    <div class="p-5 border rounded-2xl bg-white hover:border-yellow-400 transition-colors">
+                        <p class="text-xs font-black uppercase text-slate-400 mb-2">Buscador Semántico</p>
+                        <p class="text-sm font-medium">Herramienta interna para que CX encuentre bugs parecidos al del usuario.</p>
+                    </div>
+                    <div class="p-5 border rounded-2xl bg-white hover:border-yellow-400 transition-colors">
+                        <p class="text-xs font-black uppercase text-slate-400 mb-2">Validación UX</p>
+                        <p class="text-sm font-medium">Que el usuario vote: "¿Te sirvió esta respuesta técnica?".</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENIDO: RESUMEN FINAL -->
+        <div id="content-resumen" class="hidden section-animate max-w-4xl mx-auto py-10">
+            <div class="card bg-red-600 text-white p-12 shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 space-y-10">
+                    <h2 class="text-5xl font-black italic tracking-tighter">⚠️ CRÍTICOS URGENTES</h2>
+
+                    <div class="space-y-8">
+                        <div class="flex gap-6 items-start">
+                            <div class="text-6xl font-black opacity-30 leading-none">01</div>
+                            <div>
+                                <p class="text-2xl font-bold mb-2">El problema de la Calidad del Dato</p>
+                                <p class="text-red-100 text-lg">No sirve automatizar si el 20% de los bugs en Jira están vacíos. UX debe rediseñar la entrada de datos técnica antes que la IA.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start border-t border-red-500 pt-8">
+                            <div class="text-6xl font-black opacity-30 leading-none">02</div>
+                            <div>
+                                <p class="text-2xl font-bold mb-2">Métricas de "Felicidad" vs "Éxito"</p>
+                                <p class="text-red-100 text-lg">Un 95% de recovery no significa que todo esté bien. Si no medimos el esfuerzo (CES), estamos construyendo a ciegas.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 items-start border-t border-red-500 pt-8">
+                            <div class="text-6xl font-black opacity-30 leading-none">03</div>
+                            <div>
+                                <p class="text-2xl font-bold mb-2">El Puente del Lenguaje</p>
+                                <p class="text-red-100 text-lg">La brecha semántica entre IT y el Usuario es el riesgo #1 de la IA. Si no se resuelve el glosario, el bot no servirá.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-10 flex justify-center">
+                        <p class="px-6 py-3 bg-white text-red-600 rounded-full font-black text-sm uppercase tracking-widest shadow-xl">
+                            ¿Avanzamos con estas dudas?
+                        </p>
+                    </div>
+                </div>
+                <!-- Decoración de fondo -->
+                <div class="absolute top-0 right-0 p-4 opacity-10 rotate-12">
+                    <svg width="200" height="200" fill="currentColor" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="py-12 border-t mt-12 bg-white">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-xs font-black text-slate-400 uppercase tracking-widest">Generado por PRD Challenger</p>
+            <p class="text-[10px] text-slate-300 mt-2">Enfoque: Profundidad Crítica sobre Complacencia</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(section) {
+            // Secciones
+            const sections = ['auto-bugs', 'agente-bugs', 'resumen'];
+            sections.forEach(s => {
+                document.getElementById('content-' + s).classList.add('hidden');
+                document.getElementById('tab-' + s).classList.remove('tab-active');
+                document.getElementById('tab-' + s).classList.remove('text-gray-900');
+                document.getElementById('tab-' + s).classList.add('text-gray-500');
+            });
+
+            // Mostrar la elegida
+            const activeSection = document.getElementById('content-' + section);
+            activeSection.classList.remove('hidden');
+            activeSection.classList.add('section-animate');
+
+            const activeTab = document.getElementById('tab-' + section);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('text-gray-500');
+
+            // Scroll suave arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
